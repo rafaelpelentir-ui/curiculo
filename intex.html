@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Obra 3D - Rafael</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #10b981;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .tab-btn {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: #cbd5e1;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .tab-content {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .card-premium {
+            border: 2px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            background: #f0fdf4;
+            text-align: center;
+        }
+        .price {
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-premium {
+            background: var(--accent);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        .msg-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu de Navegação por Abas -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab('aba-social')">Membros Social VIP</button>
+        <button class="tab-btn" onclick="openTab('aba-candidatura')">Quero me Candidatar</button>
+    </div>
+
+    <!-- ABA 1: SOCIAL PREMIUM -->
+    <div id="aba-social" class="tab-content active">
+        <div class="card-premium">
+            <h2>Plano Social VIP 🚀</h2>
+            <p>Tenha acesso à comunidade exclusiva e emita seus certificados técnicos.</p>
+            <div class="price">R$ 22,99 <span style="font-size: 1rem; color: #64748b;">/ mês</span></div>
+            
+            <ul style="text-align: left; margin: 20px 0; padding-left: 20px;">
+                <li><strong>Certificados inclusos:</strong> Emita quando quiser.</li>
+                <li><strong>Meta de estudos:</strong> Mínimo de 2 certificados por dia.</li>
+                <li><strong>Frequência ideal:</strong> 3 vezes por semana.</li>
+            </ul>
+
+            <button class="btn-action btn-premium" onclick="assinarPlano()">Assinar Agora por R$ 22,99</button>
+        </div>
+    </div>
+
+    <!-- ABA 2: CANDIDATURA E MENSAGENS -->
+    <div id="aba-candidatura" class="tab-content">
+        <h2>Formulário de Candidatura</h2>
+        <p>Preencha os dados abaixo para enviar seu perfil e receber o retorno do Rafael.</p>
+        
+        <form id="formCandidato" onsubmit="enviarCandidatura(event)">
+            <div class="form-group">
+                <label for="nome">Seu Nome Completo:</label>
+                <input type="text" id="nome" required placeholder="Digite seu nome">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Seu E-mail:</label>
+                <input type="email" id="email" required placeholder="seu@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="portfolio">Link do seu Portfólio / GitHub:</label>
+                <input type="url" id="portfolio" placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn-action">Enviar Minha Candidatura</button>
+        </form>
+
+        <!-- Caixa de Mensagem Recebida do Rafael (Simulação) -->
+        <div id="caixaMensagem" class="msg-box">
+            <strong>📩 Mensagem de Rafael Pelentir:</strong>
+            <p id="textoMensagem"></p>
+        </div>
+    </div>
+
+    <!-- LÓGICA EM JAVASCRIPT -->
+    <script>
+        // Função para alternar entre as abas
+        function openTab(tabId) {
+            // Esconde todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Remove classe ativa dos botões
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostra a aba atual e ativa o botão correto
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Função de Assinatura do Plano
+        function assinarPlano() {
+            alert("Redirecionando para o checkout de R$ 22,99/mês.\n\nRegras do plano:\n- Emissão de certificados liberada.\n- Cronograma recomendado: Mínimo 2 por dia, 3x na semana.");
+            // Aqui você pode inserir o link de pagamento do Stripe, Mercado Pago ou Kiwify
+            // window.location.href = "LINK_DE_PAGAMENTO_AQUI";
+        }
+
+        // Função de Candidatura e Resposta Automática do Rafael
+        function enviarCandidatura(event) {
+            event.preventDefault();
+            const nomeCandidato = document.getElementById('nome').value;
+            
+            alert("Candidatura enviada com sucesso para o Rafael!");
+
+            // Simula o recebimento de uma mensagem do Rafael após 2 segundos
+            setTimeout(() => {
+                const caixa = document.getElementById('caixaMensagem');
+                const texto = document.getElementById('textoMensagem');
+                
+                texto.innerHTML = `Olá, <strong>${nomeCandidato}</strong>! Recebi a sua candidatura aqui no sistema da Obra 3D. Analisei o seu perfil e gostei bastante. Vamos marcar uma conversa esta semana para alinhar os detalhes?`;
+                
+                caixa.style.display = 'block';
+                caixa.scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
